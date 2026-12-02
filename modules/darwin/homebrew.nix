@@ -46,6 +46,17 @@ in
     };
     taps = trustedTaps;
     brews = [
+      # Libraries pyenv-built Pythons link against. Declared so "zap" doesn't remove them
+      # when nothing else depends on them (that broke `import ssl` once).
+      "gettext"
+      "ncurses"
+      "openssl@3"
+      "readline"
+      "sqlite"
+      "tcl-tk"
+      "xz"
+      "zlib"
+
       "aws-iam-authenticator"
       "awscli"
       "doctl"

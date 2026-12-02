@@ -97,6 +97,7 @@ in
         p7zip
 
         # Additional Dev Tools
+        pre-commit
         openssh
         rsync
         imagemagick
@@ -119,6 +120,9 @@ in
     };
 
     sessionPath = [
+      # pyenv's Python ahead of Homebrew's python3 (an awscli dependency) in every shell,
+      # including scripts and tools that never run .zshrc's `pyenv init`.
+      "${config.home.homeDirectory}/.pyenv/shims"
       "/opt/homebrew/bin" # Home Manager's zsh doesn't run `brew shellenv`
       "${config.home.homeDirectory}/.local/bin" # Claude Code's native install
       "${config.home.homeDirectory}/.pyenv/bin"

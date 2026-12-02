@@ -73,7 +73,7 @@ npm, pip, and Claude plugins are **add-only** (removing an entry does not uninst
 
 ## Footguns
 
-- **Homebrew `cleanup = "zap"`**: on darwin apply, any brew/cask not listed in `homebrew.nix` is uninstalled with its data — unlike the add-only scripts above. `autoUpdate`/`upgrade` also upgrade everything on each apply.
+- **Homebrew `cleanup = "zap"`**: on darwin apply, any brew/cask not listed in `homebrew.nix` is uninstalled with its data — unlike the add-only scripts above. `autoUpdate`/`upgrade` also upgrade everything on each apply. Libraries that non-Homebrew software links against (e.g. pyenv Pythons → `openssl@3`) must be declared, or zap removes them once no formula depends on them.
 - **Flake updates**: run `nix flake update` with no arguments; `nixpkgs`, `darwin`, and `nix-homebrew` must move together (see README → Homebrew).
 - **One nixpkgs channel**: `nixpkgs` tracks `nixpkgs-unstable`; there is no stable channel.
 - **nvm version lookup**: `npm.nix` globs `v<alias/default>*` and takes the first match, so a partial alias like `24` can pick an older patch. Keep `~/.config/nvm/alias/default` a full version (e.g. `24.22.1`).
