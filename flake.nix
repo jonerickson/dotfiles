@@ -2,9 +2,7 @@
   description = "Flake-based Home Manager config for Jon Erickson's macOS";
 
   inputs = {
-    # Both inputs track unstable, so pkgs.unstable currently gives the same versions as pkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     darwin = {
       url = "github:LnL7/nix-darwin";
@@ -30,7 +28,6 @@
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       darwin,
       home-manager,
       nix-homebrew,
@@ -47,14 +44,6 @@
         config = {
           allowUnfree = true;
         };
-        overlays = [
-          (final: prev: {
-            unstable = import nixpkgs-unstable {
-              inherit system;
-              config.allowUnfree = true;
-            };
-          })
-        ];
       };
     in
     {

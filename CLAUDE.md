@@ -51,12 +51,12 @@ nix build .#darwinConfigurations.jonerickson.system && sudo ./result/sw/bin/darw
 | Env vars / PATH                     | `home.sessionVariables` / `home.sessionPath` in the owning module | home   |
 | Generated dotfile                   | `home.file."<path>".text` in the owning module           | home   |
 | Verbatim file to source             | `home/dotfiles/` + `home.file."<path>".source`          | home   |
-| GUI app (cask), brew formula, tap   | `modules/darwin/homebrew.nix` — a new tap goes in **both** `trustedTaps` and `taps` | darwin |
+| GUI app (cask), brew formula, tap   | `modules/darwin/homebrew.nix` — taps go in `trustedTaps` | darwin |
 | macOS defaults, nix-homebrew        | `modules/darwin/system.nix`                             | darwin |
 | Firewall                            | `modules/darwin/networking.nix`                         | darwin |
 | Secrets                             | `home/default.nix` (`sops.secrets`) + `home/secrets.yaml` (user edits via `sops`) | home   |
 
-Before adding a tool, check both `dev.nix` and `homebrew.nix` — a few are already installed by both.
+Install each tool once: GUI apps as Homebrew casks, CLI tools from nixpkgs unless only Homebrew has them. Check both `dev.nix` and `homebrew.nix` before adding.
 
 ## Activation scripts (home layer)
 
@@ -75,7 +75,7 @@ npm, pip, and Claude plugins are **add-only** (removing an entry does not uninst
 
 - **Homebrew `cleanup = "zap"`**: on darwin apply, any brew/cask not listed in `homebrew.nix` is uninstalled with its data — unlike the add-only scripts above. `autoUpdate`/`upgrade` also upgrade everything on each apply.
 - **Flake updates**: run `nix flake update` with no arguments; `nixpkgs`, `darwin`, and `nix-homebrew` must move together (see README → Homebrew).
-- **One nixpkgs channel**: `nixpkgs` and `nixpkgs-unstable` both track `nixpkgs-unstable`; `pkgs.unstable` gives the same versions.
+- **One nixpkgs channel**: `nixpkgs` tracks `nixpkgs-unstable`; there is no stable channel.
 - **nvm version lookup**: `npm.nix` globs `v<alias/default>*` and takes the first match, so a partial alias like `24` can pick an older patch. Keep `~/.config/nvm/alias/default` a full version (e.g. `24.22.1`).
 - **Secrets**: sops is enabled only if `home/secrets.yaml` exists; no secrets are currently declared. `.sops.yaml` is local-only (copy from `.sops.yaml.example`).
 - **Homebrew tap trust**: an untrusted tap fails darwin activation; see the comment in `homebrew.nix` and README → Homebrew.

@@ -1,10 +1,11 @@
 { username, ... }:
 
 let
-  # Keep in sync with `taps` below. shivammathur/php is a dependency of the
-  # shivammathur/extensions formulae, so it must be trusted too.
+  # Every tap is both tapped and trusted. shivammathur/php is a dependency of the
+  # shivammathur/extensions formulae, so it must be listed too.
   trustedTaps = [
     "aws/tap"
+    "hashicorp/tap"
     "heroku/brew"
     "minio/stable"
     "pomerium/tap"
@@ -43,14 +44,7 @@ in
       upgrade = true;
       cleanup = "zap";
     };
-    taps = [
-      "aws/tap"
-      "heroku/brew"
-      "minio/stable"
-      "pomerium/tap"
-      "shivammathur/extensions"
-      "shivammathur/php"
-    ];
+    taps = trustedTaps;
     brews = [
       "aws-iam-authenticator"
       "awscli"
@@ -58,7 +52,6 @@ in
       "eksctl"
       "helm"
       "heroku/brew/heroku"
-      "kubernetes-cli"
       "minio/stable/mc"
       "opentofu"
       "pomerium-cli"
@@ -68,7 +61,8 @@ in
       "postgresql@18"
       "qpdf"
       "stripe-cli"
-      "terraform"
+      # Homebrew core dropped Terraform after its license change; HashiCorp publishes it here.
+      "hashicorp/tap/terraform"
     ];
     casks = [
       "1password"

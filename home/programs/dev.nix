@@ -16,18 +16,29 @@ let
   );
 in
 {
+  # Fail the build instead of silently installing an older Rust after a flake update.
+  assertions = [
+    {
+      assertion = lib.versionAtLeast pkgs.rustc.version "1.99";
+      message = "Rust must be at least 1.99 (nixpkgs has ${pkgs.rustc.version}); run `nix flake update`.";
+    }
+  ];
+
+  # Only non-default settings; see POETRY_CONFIG_DIR below.
+  xdg.configFile."pypoetry/config.toml".text = ''
+    [virtualenvs]
+    in-project = true
+  '';
+
   home = {
     packages =
       with pkgs;
       [
-        # IDE
-        jetbrains.phpstorm
-
         # Node
         bun
 
         # Ruby
-        ruby_3_3
+        ruby_3_4
         cocoapods
 
         # Python
@@ -69,7 +80,6 @@ in
         curl
         wget
         httpie
-        postman
         mkcert
         ngrok
       ]
@@ -101,8 +111,9 @@ in
       ];
 
     sessionVariables = {
-      POETRY_HOME = "${config.home.homeDirectory}/.poetry";
       POETRY_CACHE_DIR = "${config.home.homeDirectory}/.cache/poetry";
+      # Without this, Poetry on macOS reads ~/Library/Application Support/pypoetry.
+      POETRY_CONFIG_DIR = "${config.xdg.configHome}/pypoetry";
       PYENV_ROOT = "${config.home.homeDirectory}/.pyenv";
       GOPATH = "${config.home.homeDirectory}/go";
     };
@@ -110,7 +121,6 @@ in
     sessionPath = [
       "/opt/homebrew/bin" # Home Manager's zsh doesn't run `brew shellenv`
       "${config.home.homeDirectory}/.local/bin" # Claude Code's native install
-      "${config.home.homeDirectory}/.poetry/bin"
       "${config.home.homeDirectory}/.pyenv/bin"
       "${config.home.homeDirectory}/go/bin"
       "${config.home.homeDirectory}/.cargo/bin"
@@ -133,21 +143,6 @@ in
         max-args=7
         max-attributes=12
         max-public-methods=25
-      '';
-
-      ".poetry/config.toml".text = ''
-        [virtualenvs]
-        create = true
-        in-project = true
-        path = "{cache-dir}/virtualenvs"
-
-        [repositories]
-
-        [installer]
-        parallel = true
-
-        [cache]
-        dir = "${config.home.homeDirectory}/.cache/poetry"
       '';
 
       ".editorconfig".text = ''

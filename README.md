@@ -146,7 +146,7 @@ Homebrew refuses to load formulae from non-official taps until they're trusted, 
 Error: Refusing to load formula pomerium/tap/pomerium-cli from untrusted tap pomerium/tap.
 ```
 
-`homebrew.nix` writes the trust list before each activation from `trustedTaps`. When adding a tap, add it to **both** `trustedTaps` and `taps`. `shivammathur/php` is trusted even though it's not listed in `taps`, because the PHP extension formulae depend on it.
+`homebrew.nix` taps and trusts everything in `trustedTaps`, writing the trust list before each activation, so add new taps there. `shivammathur/php` is listed even though nothing installs from it directly, because the PHP extension formulae depend on it.
 
 The script writes the trust file to four locations because activation runs `brew` as root via `sudo` without `XDG_CONFIG_HOME`, so it doesn't read the same file your terminal does. That also means **`brew` working in your terminal doesn't prove activation will work**. To see what brew actually reads, run `brew trust --json=v1`.
 

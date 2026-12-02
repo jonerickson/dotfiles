@@ -4,7 +4,6 @@
   home.packages = with pkgs; [
     git
     git-lfs
-    gh
     git-filter-repo
   ];
 

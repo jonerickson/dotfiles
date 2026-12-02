@@ -15,7 +15,7 @@
       grep = "grep --color=auto";
       ".." = "cd ..";
       "..." = "cd ../..";
-      art = "php artisan $@";
+      art = "php artisan";
       code = "cd ~/Code";
       k = "kubectl";
     };
@@ -43,7 +43,7 @@
       fi
 
       # Load nvm
-      export NVM_DIR="''${XDG_CONFIG_HOME:-$HOME/.nvm}/nvm"
+      export NVM_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
       # Custom functions
