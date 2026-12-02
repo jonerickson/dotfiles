@@ -1,6 +1,8 @@
 { username, ... }:
 
 let
+  # Keep in sync with `taps` below. shivammathur/php is a dependency of the
+  # shivammathur/extensions formulae, so it must be trusted too.
   trustedTaps = [
     "aws/tap"
     "heroku/brew"
@@ -34,6 +36,8 @@ in
 
   homebrew = {
     enable = true;
+    # Every darwin apply updates taps and upgrades all packages. "zap" uninstalls any
+    # formula or cask not declared below (including hand-installed ones) with its data.
     onActivation = {
       autoUpdate = true;
       upgrade = true;

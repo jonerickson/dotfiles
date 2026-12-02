@@ -10,7 +10,7 @@
     enableDefaultConfig = false;
 
     settings = {
-      # Hosts
+      # Per-account GitHub hosts: clone with git@gh-leasecake:org/repo.git to pick the key.
       "gh-personal" = {
         HostName = "github.com";
         User = "git";

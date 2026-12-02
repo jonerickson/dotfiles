@@ -2,6 +2,7 @@
   description = "Flake-based Home Manager config for Jon Erickson's macOS";
 
   inputs = {
+    # Both inputs track unstable, so pkgs.unstable currently gives the same versions as pkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
@@ -40,6 +41,7 @@
       system = "aarch64-darwin";
       username = "jonerickson";
 
+      # Used by homeConfigurations only; the darwin config builds its own pkgs.
       pkgs = import nixpkgs {
         inherit system;
         config = {

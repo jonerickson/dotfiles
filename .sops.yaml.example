@@ -1,5 +1,5 @@
 keys:
-  - &user # REPLACE WITH YOUR PUBLIC KEY
+  - &user # REPLACE WITH YOUR PUBLIC KEY: age-keygen -y ~/.config/sops/age/keys.txt
 creation_rules:
   - path_regex: home/secrets\.yaml$
     key_groups:

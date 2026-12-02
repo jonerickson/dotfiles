@@ -12,8 +12,8 @@
   nix-homebrew = {
     enable = true;
     user = username;
-    enableRosetta = true; # Apple Silicon
-    autoMigrate = true;
+    enableRosetta = true; # Also sets up an Intel Homebrew prefix, run under Rosetta
+    autoMigrate = true; # Take over an existing Homebrew install
   };
 
   # macOS system preferences

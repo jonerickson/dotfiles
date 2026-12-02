@@ -12,6 +12,7 @@ let
 in
 {
   home = {
+    # Add-only: removing an entry does not uninstall it.
     activation.pythonGlobalInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       export PYENV_ROOT="${config.home.homeDirectory}/.pyenv"
       # pyenv resolves prefix versions (e.g. "3.12") with awk, which the activation PATH lacks

@@ -3,12 +3,11 @@
 {
   programs.zsh = {
     enable = true;
-    dotDir = config.home.homeDirectory;
+    dotDir = config.home.homeDirectory; # Keep .zshrc in $HOME
     enableCompletion = true;
     syntaxHighlighting.enable = true;
     autosuggestion.enable = true;
 
-    # Let Home Manager handle basic shell configuration
     shellAliases = {
       ll = "ls -lah";
       la = "ls -la";
@@ -27,10 +26,15 @@
         . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
       fi
 
-      # Source custom zsh files
+      # Herd's PATH and ini settings (Herd can't edit the read-only, HM-managed .zshrc)
       if [[ -f "$HOME/.herd" ]]; then
         source "$HOME/.herd"
       fi
+
+      # Laravel CLI (https://laravel.com/install.sh, not managed by Nix). Its installer can't
+      # edit the read-only .zshrc, so add it here, after Herd, so its `laravel` wins over
+      # the one Herd ships.
+      export PATH="$HOME/.laravel/bin:$PATH"
 
       # Initialize pyenv
       if command -v pyenv >/dev/null 2>&1; then

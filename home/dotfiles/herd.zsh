@@ -1,3 +1,6 @@
+# Copy of the block Laravel Herd adds to .zshrc; linked to ~/.herd and sourced by zsh.nix.
+# Paths hardcode the username.
+
 # Herd injected PHP binary.
 if [ -d "/Users/jonerickson/Library/Application Support/Herd/bin" ]; then
   export PATH="/Users/jonerickson/Library/Application Support/Herd/bin/":$PATH

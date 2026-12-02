@@ -29,6 +29,10 @@ in
       allow-scripts=@parcel/watcher,@railway/cli,esbuild,happy,keytar,opencode-ai,protobufjs,puppeteer,sharp
     '';
 
+    # Installs into nvm's default Node; skipped if nvm or that version is missing. Add-only:
+    # removing an entry does not uninstall it. The version dir is found by globbing
+    # v<alias/default>* and taking the first match, so keep the alias a full version
+    # (e.g. 24.22.1); a partial one like "24" can match an older patch.
     activation.npmGlobalInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       NVM_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
       NVM_DEFAULT=$(cat "$NVM_DIR/alias/default" 2>/dev/null)

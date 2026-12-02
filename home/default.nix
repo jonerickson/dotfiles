@@ -20,7 +20,8 @@
 
   programs.home-manager.enable = true;
 
-  # sops-nix configuration
+  # Enabled only when secrets.yaml exists (and is git-tracked). No secrets are declared yet;
+  # add entries to `secrets` to expose values from secrets.yaml.
   sops = lib.mkIf (builtins.pathExists ./secrets.yaml) {
     defaultSopsFile = ./secrets.yaml;
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
@@ -31,7 +32,7 @@
   home = {
     username = username;
     homeDirectory = "/Users/${username}";
-    stateVersion = "25.05";
+    stateVersion = "25.05"; # Not a package version; don't bump without reading the HM release notes.
 
     packages = with pkgs; [
       # Nix
@@ -48,7 +49,7 @@
     };
   };
 
-  # XDG configuration (for apps that follow XDG standards)
+  # Exports XDG_CONFIG_HOME, which the nvm paths in npm.nix and zsh.nix rely on.
   xdg = {
     enable = true;
   };

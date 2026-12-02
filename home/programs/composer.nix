@@ -21,11 +21,12 @@
     ];
 
     file = {
+      # Read-only symlink into the Nix store: add global packages here, not with
+      # `composer global require`.
       ".composer/composer.json".text = builtins.toJSON {
         "require" = {
           "friendsofphp/php-cs-fixer" = "*";
           "laravel/forge-cli" = "*";
-          "laravel/installer" = "*";
           "laravel/pint" = "*";
           "pestphp/pest" = "*";
           "phpstan/phpstan" = "*";
@@ -78,6 +79,8 @@
       '';
     };
 
+    # Runs after linkGeneration so composer.json is in place. `update` re-resolves the "*"
+    # constraints, so every apply upgrades global packages. Removed packages are uninstalled.
     activation.composerGlobalInstall = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       echo "Running composer global update...."
       $DRY_RUN_CMD ${pkgs.php.packages.composer}/bin/composer global update --no-interaction || true

@@ -34,6 +34,8 @@ let
   );
 in
 {
+  # Add-only: removing an entry above does not uninstall the plugin. Skipped if Claude Code
+  # (native installer, ~/.local/bin/claude) isn't installed. git is needed to add marketplaces.
   home.activation.claudePlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     export PATH="${lib.makeBinPath [ pkgs.git ]}:$PATH"
     CLAUDE_BIN="$HOME/.local/bin/claude"

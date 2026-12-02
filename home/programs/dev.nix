@@ -6,6 +6,7 @@
 }:
 
 let
+  # google-cloud-sdk with extra components bundled in.
   gdk = pkgs.google-cloud-sdk.withExtraComponents (
     with pkgs.google-cloud-sdk.components;
     [
@@ -107,15 +108,15 @@ in
     };
 
     sessionPath = [
-      "/opt/homebrew/bin"
-      "${config.home.homeDirectory}/.local/bin"
+      "/opt/homebrew/bin" # Home Manager's zsh doesn't run `brew shellenv`
+      "${config.home.homeDirectory}/.local/bin" # Claude Code's native install
       "${config.home.homeDirectory}/.poetry/bin"
       "${config.home.homeDirectory}/.pyenv/bin"
       "${config.home.homeDirectory}/go/bin"
       "${config.home.homeDirectory}/.cargo/bin"
     ];
 
-    # Pure write to files
+    # Generated dotfiles
     file = {
       ".pylintrc".text = ''
         [MASTER]
