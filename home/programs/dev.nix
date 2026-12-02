@@ -33,6 +33,17 @@ in
         poetry
         pyenv
 
+        # Go
+        go
+        gopls
+
+        # Rust
+        rustc
+        cargo
+        rustfmt
+        clippy
+        rust-analyzer
+
         # Databases
         mysql84
         redis
@@ -92,6 +103,7 @@ in
       POETRY_HOME = "${config.home.homeDirectory}/.poetry";
       POETRY_CACHE_DIR = "${config.home.homeDirectory}/.cache/poetry";
       PYENV_ROOT = "${config.home.homeDirectory}/.pyenv";
+      GOPATH = "${config.home.homeDirectory}/go";
     };
 
     sessionPath = [
@@ -99,6 +111,8 @@ in
       "${config.home.homeDirectory}/.local/bin"
       "${config.home.homeDirectory}/.poetry/bin"
       "${config.home.homeDirectory}/.pyenv/bin"
+      "${config.home.homeDirectory}/go/bin"
+      "${config.home.homeDirectory}/.cargo/bin"
     ];
 
     # Pure write to files

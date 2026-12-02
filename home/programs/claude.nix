@@ -14,7 +14,7 @@ let
     "typescript-lsp@claude-plugins-official"
     "frontend-design@claude-plugins-official"
     "laravel-boost@claude-plugins-official"
-    "laravel-simplifier@laravel"
+    "laravel@laravel"
     "atlassian@claude-plugins-official"
     "sentry@claude-plugins-official"
     "code-simplifier@claude-plugins-official"

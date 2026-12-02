@@ -3,6 +3,7 @@
 let
   npmGlobalPackages = [
     "@expo/ngrok"
+    "@laravel/cloud-cli"
     "@mermaid-js/mermaid-cli"
     "@railway/cli"
     "eas-cli"
@@ -25,7 +26,7 @@ in
       init-author-email=jon@deschutesdesigngroup.com
       init-license=MIT
       save-exact=true
-      allow-scripts=@railway/cli,happy,opencode-ai,puppeteer
+      allow-scripts=@parcel/watcher,@railway/cli,esbuild,happy,keytar,opencode-ai,protobufjs,puppeteer,sharp
     '';
 
     activation.npmGlobalInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

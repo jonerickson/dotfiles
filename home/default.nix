@@ -35,7 +35,7 @@
 
     packages = with pkgs; [
       # Nix
-      nixfmt-rfc-style
+      nixfmt
 
       # Secrets management
       sops
